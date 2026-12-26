@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VoiceDesk — a voice-first bilingual, allowlisted browser assistant.">
+  <title>VoiceDesk</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div><span class="eyebrow">VOICE / TEXT · v0.1</span><h1>VoiceDesk<span>.</span></h1><p>A small, deliberate assistant for Hindi and English.</p></div>
+      <span class="badge">No shell access</span>
+    </header>
+    <section class="panel" aria-labelledby="command-heading">
+      <h2 id="command-heading">What can I do for you?</h2>
+      <form id="command-form">
+        <label for="command">Command</label>
+        <div class="entry">
+          <input id="command" type="text" autocomplete="off" spellcheck="false" maxlength="520" placeholder="Try: timer 5 minutes" required>
+          <button class="accent" type="submit">Run</button>
+        </div>
+      </form>
+      <div class="speech-options">
+        <label for="language">Speech language
+          <select id="language"><option value="en-IN">English (India)</option><option value="hi-IN">हिन्दी (India)</option></select>
+        </label>
+        <button id="listen" type="button">🎙 Speak</button>
+        <button id="stop" type="button" disabled>Stop</button>
+      </div>
+      <label class="consent"><input id="speech-consent" type="checkbox"> Enable speech recognition (your browser or OS provider may process microphone audio remotely).</label>
+      <p id="speech-status" class="subtle" role="status">Text commands work without microphone access.</p>
+      <div class="quick"><button type="button" data-command="help">Help</button><button type="button" data-command="time">Time</button><button type="button" data-command="date">Date</button><button type="button" data-command="show notes">Notes</button></div>
+      <div id="result" class="result" aria-live="polite">Ready. Type a command or choose one above.</div>
+      <section id="confirmation" class="confirmation" hidden aria-labelledby="confirm-title">
+        <h3 id="confirm-title">Confirm change</h3>
+        <p id="confirm-text"></p>
+        <button id="confirm-ok" type="button">Confirm</button>
+        <button id="confirm-no" type="button">Cancel</button>
+      </section>
+    </section>
+    <div class="grid">
+      <section class="panel" aria-labelledby="timer-heading">
+        <h2 id="timer-heading">Focus timer</h2>
+        <div id="timer-display" class="timer" role="timer">— : —</div>
+        <p id="timer-message" role="status">No timer active.</p>
+        <button id="timer-cancel" disabled type="button">Cancel timer</button>
+      </section>
+      <section class="panel" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">Local notes <span id="note-count" class="count">0</span></h2>
+        <ul id="notes" class="notes"></ul>
+        <button type="button" data-command="clear notes">Clear all notes</button>
+      </section>
+    </div>
+    <details class="panel" id="help">
+      <summary>Supported commands / उपलब्ध कमांड</summary>
+      <div class="help-grid">
+        <div><h3>English</h3><code>time</code><code>date</code><code>timer 5 minutes</code><code>cancel timer</code><code>calculate 12.5 * 3</code><code>add note Revise chapter 3</code><code>show notes</code><code>clear notes</code></div>
+        <div><h3>हिन्दी</h3><code>समय</code><code>आज की तारीख</code><code>५ मिनट का टाइमर लगाओ</code><code>टाइमर बंद करो</code><code>गणना १२ * ३</code><code>नोट लिखो अध्याय ३ पढ़ें</code><code>नोट्स दिखाओ</code><code>सारे नोट्स हटाओ</code></div>
+      </div>
+      <p class="subtle">Recognized speech is only transcribed into the command box. Review it before selecting Run. No continuous listening; external operations, arbitrary code and file access are deliberately unsupported.</p>
+    </details>
+    <footer>VoiceDesk stores notes in this browser only. The timer runs while the page stays open. Never enter secrets.</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
